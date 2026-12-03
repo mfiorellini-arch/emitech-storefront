@@ -64,7 +64,10 @@ export default async (): Promise<NextConfig> => {
     },
     images: {
       // Allow product-video poster thumbnails (YouTube) through next/image.
-      remotePatterns: [{ protocol: 'https', hostname: 'i.ytimg.com', pathname: '/vi/**' }],
+      remotePatterns: [
+        { protocol: 'https', hostname: 'i.ytimg.com', pathname: '/vi/**' },
+        { protocol: 'https', hostname: 'images.unsplash.com', pathname: '/photo-**' },
+      ],
     },
     typescript: {
       ignoreBuildErrors: !!process.env.CI,

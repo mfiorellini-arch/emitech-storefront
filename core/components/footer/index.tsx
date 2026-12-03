@@ -16,7 +16,7 @@ import { client } from '~/client';
 import { readFragment } from '~/client/graphql';
 import { revalidate } from '~/client/revalidate-target';
 import { CurrencyCode } from '~/components/header/fragment';
-import { brandLogo } from '~/lib/brand';
+import { brandLogo, brandPhone } from '~/lib/brand';
 import { getPreferredCurrencyCode } from '~/lib/currency';
 import { SiteFooter as FooterSection } from '~/lib/makeswift/components/site-footer';
 
@@ -82,7 +82,7 @@ export const Footer = async () => {
   const contactInformation = data.settings?.contact
     ? {
         address: data.settings.contact.address,
-        phone: data.settings.contact.phone,
+        phone: brandPhone || data.settings.contact.phone,
       }
     : undefined;
 
@@ -104,13 +104,6 @@ export const Footer = async () => {
         links: sectionsData.categoryTree.map((category) => ({
           label: category.name,
           href: category.path,
-        })),
-      },
-      {
-        title: t('brands'),
-        links: removeEdgesAndNodes(sectionsData.brands).map((brand) => ({
-          label: brand.name,
-          href: brand.path,
         })),
       },
       {
