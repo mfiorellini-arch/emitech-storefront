@@ -597,7 +597,8 @@
         "addToCart": "Add to cart",
         "outOfStock": "Out of stock",
         "preorder": "Preorder",
-        "unavailable": "Unavailable"
+        "unavailable": "Unavailable",
+        "showcase": "Online sales coming soon · contact us for price and availability"
       },
       "Accordions": {
         "specifications": "Specifications",
@@ -718,7 +719,8 @@
         "inputPlaceholder": "Search products, categories, brands...",
         "submitLabel": "Search"
       },
-      "allProducts": "All products"
+      "allProducts": "All products",
+      "showcaseBanner": "Catalogue preview. Online sales open soon; meanwhile ask us for price and availability of any machine."
     },
     "Footer": {
       "home": "Home",

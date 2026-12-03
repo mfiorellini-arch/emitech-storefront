@@ -12,6 +12,7 @@ import { getLocaleRouting } from '~/i18n/locale-config';
 import { brandLogo } from '~/lib/brand';
 import { getCartId } from '~/lib/cart';
 import { getPreferredCurrencyCode } from '~/lib/currency';
+import { isShowcase } from '~/lib/showcase';
 import { SiteHeader as HeaderSection } from '~/lib/makeswift/components/site-header';
 
 import { search } from './_actions/search';
@@ -161,6 +162,11 @@ export const Header = async () => {
 
   return (
     <HeaderSection
+      banner={
+        isShowcase
+          ? { id: 'emitech-showcase', children: t('showcaseBanner'), hideDismiss: true }
+          : undefined
+      }
       navigation={{
         accountHref: '/login',
         accountLabel: t('Icons.account'),

@@ -10,6 +10,7 @@ import { ProductVideos } from '@/vibes/soul/sections/product-detail/product-vide
 import { auth, getSessionCustomerAccessToken } from '~/auth';
 import { rewriteWysiwygContentUrls } from '~/data-transformers/html-content-transformer';
 import { pricesTransformer } from '~/data-transformers/prices-transformer';
+import { isShowcase } from '~/lib/showcase';
 import { productCardTransformer } from '~/data-transformers/product-card-transformer';
 import { productOptionsTransformer } from '~/data-transformers/product-options-transformer';
 import { getPreferredCurrencyCode } from '~/lib/currency';
@@ -219,6 +220,10 @@ export default async function Product({ params, searchParams }: Props) {
   });
 
   const streameableCtaLabel = Streamable.from(async () => {
+    if (isShowcase) {
+      return t('ProductDetails.Submit.showcase');
+    }
+
     const product = await streamableProductInventory;
 
     if (product.availabilityV2.status === 'Unavailable') {
@@ -237,6 +242,10 @@ export default async function Product({ params, searchParams }: Props) {
   });
 
   const streameableCtaDisabled = Streamable.from(async () => {
+    if (isShowcase) {
+      return true;
+    }
+
     const product = await streamableProductInventory;
 
     if (product.availabilityV2.status === 'Unavailable') {

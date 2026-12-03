@@ -4,6 +4,7 @@ import { getFormatter } from 'next-intl/server';
 import { Money, Price } from '@/vibes/soul/primitives/price-label';
 import { PricingFragment } from '~/client/fragments/pricing';
 import { ExistingResultType } from '~/client/util';
+import { isShowcase, showcasePriceLabel } from '~/lib/showcase';
 
 type Pricing = ResultOf<typeof PricingFragment>;
 type Format = ExistingResultType<typeof getFormatter>;
@@ -24,6 +25,10 @@ export const pricesTransformer = (
   format: Format,
   taxDisplay: TaxDisplay | null | undefined = 'EX',
 ): Price | undefined => {
+  if (isShowcase) {
+    return showcasePriceLabel;
+  }
+
   const inc = pricing.pricesIncludingTax;
   const ex = pricing.pricesExcludingTax;
 

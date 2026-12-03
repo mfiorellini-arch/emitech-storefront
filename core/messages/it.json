@@ -597,7 +597,8 @@
         "addToCart": "Aggiungi al carrello",
         "outOfStock": "Esaurito",
         "preorder": "Pre-ordine",
-        "unavailable": "Non disponibile"
+        "unavailable": "Non disponibile",
+        "showcase": "Vendita online in arrivo · scrivici per prezzo e disponibilità"
       },
       "Accordions": {
         "specifications": "Specifiche",
@@ -718,7 +719,8 @@
         "inputPlaceholder": "Cerca prodotti, categorie, marchi...",
         "submitLabel": "Cerca"
       },
-      "allProducts": "Tutti i prodotti"
+      "allProducts": "Tutti i prodotti",
+      "showcaseBanner": "Catalogo in anteprima. La vendita online apre a breve, intanto puoi chiederci prezzo e disponibilità di ogni macchina."
     },
     "Footer": {
       "home": "Home",
