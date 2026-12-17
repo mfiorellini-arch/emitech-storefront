@@ -123,6 +123,7 @@ export const Footer = async () => {
               label: page.name,
               href: page.__typename === 'ExternalLinkPage' ? page.link : page.path,
             })),
+          { label: t('fesrProject'), href: '/progetto-fesr' },
         ],
       },
     ];
