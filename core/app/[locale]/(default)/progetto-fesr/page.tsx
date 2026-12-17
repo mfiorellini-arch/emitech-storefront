@@ -54,7 +54,7 @@ export default async function ProgettoFesrPage({ params }: Props) {
             alt="Cofinanziato dall'Unione europea · Repubblica Italiana · Regione Emilia-Romagna · Coesione Italia 21-27"
             className="h-auto w-full"
             height={313}
-            priority
+            preload
             src="/brand/loghi-pr-fesr.png"
             width={1664}
           />
