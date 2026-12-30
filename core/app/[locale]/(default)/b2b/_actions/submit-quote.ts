@@ -3,20 +3,9 @@
 import { getTranslations } from 'next-intl/server';
 import { z } from 'zod';
 
-import { client } from '~/client';
-import { graphql } from '~/client/graphql';
-
-const SubmitContactUsMutation = graphql(`
-  mutation SubmitB2BQuoteMutation($input: SubmitContactUsInput!) {
-    submitContactUs(input: $input) {
-      errors {
-        ... on Error {
-          message
-        }
-      }
-    }
-  }
-`);
+// Klaviyo account "Emi Tech": public API key / site ID (not a secret).
+const KLAVIYO_COMPANY_ID = process.env.KLAVIYO_COMPANY_ID ?? 'TNK9hX';
+const KLAVIYO_METRIC = 'Richiesta preventivo B2B';
 
 export interface QuoteState {
   status: 'idle' | 'success' | 'error';
@@ -49,9 +38,8 @@ const schema = z.object({
 });
 
 /**
- * B2B quote request. Sent through BigCommerce's contact form (Storefront GraphQL
- * `submitContactUs`), so it reaches the store's contact e-mail like any other contact request.
- * Requires a "Contact form" web page in BigCommerce: set its ID in BIGCOMMERCE_B2B_CONTACT_PAGE_ID.
+ * B2B quote request. It is sent to Klaviyo as a "Richiesta preventivo B2B" event on the
+ * requester's profile; a Klaviyo flow triggered by that metric notifies info@emi-tech.it.
  */
 export async function submitQuote(_prev: QuoteState, formData: FormData): Promise<QuoteState> {
   const t = await getTranslations('B2B.Form');
@@ -90,43 +78,51 @@ export async function submitQuote(_prev: QuoteState, formData: FormData): Promis
     return { status: 'error', fieldErrors, values };
   }
 
-  const pageEntityId = Number(process.env.BIGCOMMERCE_B2B_CONTACT_PAGE_ID);
-
-  if (!pageEntityId) {
-    return { status: 'error', message: t('notConfigured'), values };
-  }
-
   const { fullName, companyName, email, phone, quantity, details } = parsed.data;
-  const comments = [
-    '[Richiesta preventivo B2B da emi-tech.it/b2b]',
-    quantity ? `Quantità / tipologia: ${quantity}` : null,
-    '',
-    details,
-  ]
-    .filter((line) => line !== null)
-    .join('\n');
+  const [firstName, ...rest] = fullName.split(/\s+/);
 
   try {
-    const response = await client.fetch({
-      document: SubmitContactUsMutation,
-      variables: {
-        input: {
-          pageEntityId,
+    const response = await fetch(
+      `https://a.klaviyo.com/client/events/?company_id=${KLAVIYO_COMPANY_ID}`,
+      {
+        method: 'POST',
+        headers: { 'content-type': 'application/vnd.api+json', revision: '2025-01-15' },
+        cache: 'no-store',
+        body: JSON.stringify({
           data: {
-            fullName,
-            companyName: companyName || undefined,
-            phoneNumber: phone || undefined,
-            email,
-            comments,
+            type: 'event',
+            attributes: {
+              properties: {
+                nome: fullName,
+                azienda: companyName ?? '',
+                email,
+                telefono: phone ?? '',
+                quantita: quantity ?? '',
+                richiesta: details,
+                origine: 'emi-tech.it/b2b',
+              },
+              metric: { data: { type: 'metric', attributes: { name: KLAVIYO_METRIC } } },
+              profile: {
+                data: {
+                  type: 'profile',
+                  attributes: {
+                    email,
+                    first_name: firstName,
+                    last_name: rest.join(' '),
+                    organization: companyName ?? undefined,
+                    properties: { telefono: phone ?? undefined },
+                  },
+                },
+              },
+            },
           },
-        },
+        }),
       },
-      fetchOptions: { cache: 'no-store' },
-    });
+    );
 
-    if (response.data.submitContactUs.errors.length > 0) {
+    if (!response.ok) {
       // eslint-disable-next-line no-console
-      console.error(response.data.submitContactUs.errors);
+      console.error('Klaviyo quote event failed', response.status, await response.text());
 
       return { status: 'error', message: t('genericError'), values };
     }
