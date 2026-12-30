@@ -22,7 +22,20 @@ export interface QuoteState {
   status: 'idle' | 'success' | 'error';
   message?: string;
   fieldErrors?: Partial<Record<'fullName' | 'email' | 'details' | 'privacy', string>>;
+  // Echoed back so the visitor never loses what they typed when something fails.
+  values?: Partial<Record<QuoteField, string>>;
 }
+
+type QuoteField = 'fullName' | 'companyName' | 'email' | 'phone' | 'quantity' | 'details';
+
+const quoteFields: QuoteField[] = [
+  'fullName',
+  'companyName',
+  'email',
+  'phone',
+  'quantity',
+  'details',
+];
 
 const schema = z.object({
   fullName: z.string().trim().min(2),
@@ -48,6 +61,14 @@ export async function submitQuote(_prev: QuoteState, formData: FormData): Promis
     ),
   );
 
+  const values = Object.fromEntries(
+    quoteFields.map((k) => {
+      const v = formData.get(k);
+
+      return [k, typeof v === 'string' ? v : ''];
+    }),
+  );
+
   const parsed = schema.safeParse(raw);
 
   if (!parsed.success) {
@@ -66,13 +87,13 @@ export async function submitQuote(_prev: QuoteState, formData: FormData): Promis
       return { status: 'success' };
     }
 
-    return { status: 'error', fieldErrors };
+    return { status: 'error', fieldErrors, values };
   }
 
   const pageEntityId = Number(process.env.BIGCOMMERCE_B2B_CONTACT_PAGE_ID);
 
   if (!pageEntityId) {
-    return { status: 'error', message: t('notConfigured') };
+    return { status: 'error', message: t('notConfigured'), values };
   }
 
   const { fullName, companyName, email, phone, quantity, details } = parsed.data;
@@ -107,13 +128,13 @@ export async function submitQuote(_prev: QuoteState, formData: FormData): Promis
       // eslint-disable-next-line no-console
       console.error(response.data.submitContactUs.errors);
 
-      return { status: 'error', message: t('genericError') };
+      return { status: 'error', message: t('genericError'), values };
     }
   } catch (error) {
     // eslint-disable-next-line no-console
     console.error(error);
 
-    return { status: 'error', message: t('genericError') };
+    return { status: 'error', message: t('genericError'), values };
   }
 
   return { status: 'success' };

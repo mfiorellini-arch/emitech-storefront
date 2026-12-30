@@ -36,30 +36,64 @@ export function QuoteForm() {
   }
 
   const fe = state.fieldErrors ?? {};
+  const v = state.values ?? {};
+  const mailto = `mailto:info@emi-tech.it?subject=${encodeURIComponent(
+    'Richiesta preventivo',
+  )}&body=${encodeURIComponent(
+    [
+      v.fullName,
+      v.companyName,
+      v.phone,
+      v.quantity ? `${t('quantity')}: ${v.quantity}` : '',
+      '',
+      v.details,
+    ]
+      .filter((line, i) => line !== undefined && (line !== '' || i === 4))
+      .join('\n'),
+  )}`;
 
   return (
     <form action={formAction} className="space-y-5" noValidate>
       <div className="grid gap-5 @xl:grid-cols-2">
         <Input
           autoComplete="name"
+          defaultValue={v.fullName}
           errors={fe.fullName ? [fe.fullName] : undefined}
           label={t('fullName')}
           name="fullName"
           required
         />
-        <Input autoComplete="organization" label={t('companyName')} name="companyName" />
+        <Input
+          autoComplete="organization"
+          defaultValue={v.companyName}
+          label={t('companyName')}
+          name="companyName"
+        />
         <Input
           autoComplete="email"
+          defaultValue={v.email}
           errors={fe.email ? [fe.email] : undefined}
           label={t('email')}
           name="email"
           required
           type="email"
         />
-        <Input autoComplete="tel" label={t('phone')} name="phone" type="tel" />
+        <Input
+          autoComplete="tel"
+          defaultValue={v.phone}
+          label={t('phone')}
+          name="phone"
+          type="tel"
+        />
       </div>
-      <Input label={t('quantity')} name="quantity" placeholder={t('quantityPlaceholder')} />
+      <Input
+        defaultValue={v.quantity}
+        label={t('quantity')}
+        name="quantity"
+        placeholder={t('quantityPlaceholder')}
+      />
       <Textarea
+        defaultValue={v.details}
         errors={fe.details ? [fe.details] : undefined}
         label={t('details')}
         name="details"
@@ -86,9 +120,12 @@ export function QuoteForm() {
       </label>
       {fe.privacy != null ? <p className="text-sm text-error">{fe.privacy}</p> : null}
       {state.status === 'error' && state.message != null ? (
-        <p className="text-sm text-error" role="alert">
-          {state.message}
-        </p>
+        <div className="rounded-xl border border-error/40 bg-error/5 p-4" role="alert">
+          <p className="text-sm">{state.message}</p>
+          <a className="mt-2 inline-block text-sm font-semibold underline" href={mailto}>
+            {t('sendByEmail')}
+          </a>
+        </div>
       ) : null}
       <Button loading={isPending} size="large" type="submit" variant="primary">
         {t('submit')}

@@ -878,14 +878,15 @@
       "submit": "Richiedi il preventivo",
       "successTitle": "Richiesta inviata, grazie!",
       "successText": "Ti rispondiamo via email con un preventivo, di solito entro un giorno lavorativo.",
-      "genericError": "Non siamo riusciti a inviare la richiesta. Riprova o scrivici a info@emi-tech.it.",
-      "notConfigured": "Il modulo non è ancora attivo. Scrivici a info@emi-tech.it e ti rispondiamo con un preventivo.",
+      "genericError": "Non siamo riusciti a inviare la richiesta dal modulo. I tuoi dati sono ancora qui sotto, puoi inviarli con un clic via email.",
+      "notConfigured": "Il modulo non è ancora attivo. I tuoi dati sono ancora qui sotto, puoi inviarli con un clic via email.",
       "errors": {
         "fullName": "Inserisci nome e cognome",
         "email": "Inserisci un indirizzo email valido",
         "details": "Raccontaci in breve di cosa hai bisogno",
         "privacy": "Serve il consenso per poterti rispondere"
-      }
+      },
+      "sendByEmail": "Invia la richiesta via email (già compilata)"
     }
   }
 }

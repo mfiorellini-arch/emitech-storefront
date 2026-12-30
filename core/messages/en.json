@@ -878,14 +878,15 @@
       "submit": "Request a quote",
       "successTitle": "Request sent, thank you!",
       "successText": "We'll reply by email with a quote, usually within one business day.",
-      "genericError": "We couldn't send your request. Please try again or write to info@emi-tech.it.",
-      "notConfigured": "The form isn't active yet. Write to info@emi-tech.it and we'll send you a quote.",
+      "genericError": "We couldn't send your request from the form. Your details are still below, you can send them by email in one click.",
+      "notConfigured": "The form isn't active yet. Your details are still below, you can send them by email in one click.",
       "errors": {
         "fullName": "Please enter your full name",
         "email": "Please enter a valid email address",
         "details": "Briefly tell us what you need",
         "privacy": "We need your consent to reply"
-      }
+      },
+      "sendByEmail": "Send the request by email (already filled in)"
     }
   }
 }
