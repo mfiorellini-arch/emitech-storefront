@@ -4,7 +4,7 @@ import { useConsentManager } from '@c15t/nextjs/client';
 import Script from 'next/script';
 import { useEffect } from 'react';
 
-import { GOOGLE_ADS_ID, type Gtag } from '~/lib/google-ads';
+import { GA4_MEASUREMENT_ID, GOOGLE_ADS_ID, type Gtag } from '~/lib/google-ads';
 
 function ensureGtag(): Gtag {
   window.dataLayer = window.dataLayer ?? [];
@@ -51,6 +51,7 @@ export function GoogleTag() {
     gtag('set', 'url_passthrough', true);
     gtag('js', new Date());
     gtag('config', GOOGLE_ADS_ID);
+    gtag('config', GA4_MEASUREMENT_ID);
   }, []);
 
   useEffect(() => {
