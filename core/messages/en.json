@@ -860,8 +860,32 @@
   "B2B": {
     "eyebrow": "For businesses and schools",
     "title": "Supplies for businesses, schools and public bodies",
-    "description": "Batches of refurbished PCs and servers with matching configurations, invoice and bank transfer payment.",
-    "comingSoon": "This page is in the works. In the meantime, write to us and we will reply with a quote.",
-    "cta": "Browse the catalog meanwhile"
+    "description": "Batches of refurbished PCs and servers with matching configurations, tested and warranted. Invoice and bank transfer payment. Tell us what you need and we'll send you a quote.",
+    "cta": "Or browse the catalogue",
+    "point1": "Identical configurations across the whole batch",
+    "point2": "Every machine checked, cleaned and securely wiped",
+    "point3": "Tailored quote, usually within one business day",
+    "Form": {
+      "fullName": "Full name",
+      "companyName": "Company / organisation",
+      "email": "Email",
+      "phone": "Phone",
+      "quantity": "Quantity and type",
+      "quantityPlaceholder": "E.g. 20 i5 laptops, 8 GB RAM",
+      "details": "What do you need?",
+      "detailsPlaceholder": "Intended use, indicative budget, delivery time…",
+      "privacy": "I agree to the processing of my data to receive the requested quote.",
+      "submit": "Request a quote",
+      "successTitle": "Request sent, thank you!",
+      "successText": "We'll reply by email with a quote, usually within one business day.",
+      "genericError": "We couldn't send your request. Please try again or write to info@emi-tech.it.",
+      "notConfigured": "The form isn't active yet. Write to info@emi-tech.it and we'll send you a quote.",
+      "errors": {
+        "fullName": "Please enter your full name",
+        "email": "Please enter a valid email address",
+        "details": "Briefly tell us what you need",
+        "privacy": "We need your consent to reply"
+      }
+    }
   }
 }

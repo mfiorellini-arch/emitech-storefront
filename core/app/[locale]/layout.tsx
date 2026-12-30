@@ -19,6 +19,7 @@ import { graphql } from '~/client/graphql';
 import { revalidate } from '~/client/revalidate-target';
 import { WebAnalyticsFragment } from '~/components/analytics/fragment';
 import { AnalyticsProvider } from '~/components/analytics/provider';
+import { GoogleTag } from '~/components/google-tag';
 import { ConsentManager } from '~/components/consent-manager';
 import { ScriptsFragment } from '~/components/consent-manager/scripts-fragment';
 import { ContainerQueryPolyfill } from '~/components/polyfills/container-query';
@@ -165,6 +166,7 @@ export default async function RootLayout({ params, children }: Props) {
                 privacyPolicyUrl={privacyPolicyUrl}
                 scripts={scripts}
               >
+                {!isAnalyticsDisabled() && <GoogleTag />}
                 <NuqsAdapter>
                   <AnalyticsProvider
                     channelId={rootData.data.channel.entityId}

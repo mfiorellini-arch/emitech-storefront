@@ -7,6 +7,8 @@ import { getOptionalPageSnapshot } from '~/lib/makeswift/client';
 import { MakeswiftPageShim } from '~/lib/makeswift/makeswift-page-shim';
 import { getMetadataAlternates } from '~/lib/seo/canonical';
 
+import { QuoteForm } from './_components/quote-form';
+
 interface Props {
   params: Promise<{ locale: string }>;
 }
@@ -22,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-// Placeholder B2B page. A Makeswift page published at `/b2b` replaces it once Makeswift is set up.
+// B2B quote page (Google Ads landing). A Makeswift page published at `/b2b` would replace it.
 export default async function B2BPage({ params }: Props) {
   const { locale } = await params;
 
@@ -46,9 +48,16 @@ export default async function B2BPage({ params }: Props) {
           {t('title')}
         </h1>
         <p className="mt-6 text-lg text-contrast-500">{t('description')}</p>
-        <p className="mt-4 text-contrast-500">{t('comingSoon')}</p>
+        <ul className="mt-6 space-y-2 text-contrast-500">
+          <li>• {t('point1')}</li>
+          <li>• {t('point2')}</li>
+          <li>• {t('point3')}</li>
+        </ul>
         <div className="mt-10">
-          <ButtonLink href="/shop-all" size="large" variant="tertiary">
+          <QuoteForm />
+        </div>
+        <div className="mt-10">
+          <ButtonLink href="/shop-all" size="medium" variant="tertiary">
             {t('cta')}
           </ButtonLink>
         </div>

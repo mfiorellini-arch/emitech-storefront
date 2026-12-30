@@ -860,8 +860,32 @@
   "B2B": {
     "eyebrow": "Per aziende e scuole",
     "title": "Forniture per aziende, scuole ed enti",
-    "description": "Lotti di PC e server ricondizionati con configurazioni omogenee, fattura e pagamento con bonifico.",
-    "comingSoon": "Stiamo preparando questa pagina. Nel frattempo scrivici e ti rispondiamo con un preventivo.",
-    "cta": "Intanto guarda il catalogo"
+    "description": "Lotti di PC e server ricondizionati con configurazioni omogenee, testati e garantiti. Fattura e pagamento con bonifico. Dicci cosa ti serve e ti rispondiamo con un preventivo.",
+    "cta": "Oppure guarda il catalogo",
+    "point1": "Configurazioni identiche per tutto il lotto",
+    "point2": "Ogni macchina controllata, pulita e con dati cancellati in modo sicuro",
+    "point3": "Preventivo su misura, di solito entro un giorno lavorativo",
+    "Form": {
+      "fullName": "Nome e cognome",
+      "companyName": "Azienda / ente",
+      "email": "Email",
+      "phone": "Telefono",
+      "quantity": "Quantità e tipologia",
+      "quantityPlaceholder": "Es. 20 notebook i5, 8 GB RAM",
+      "details": "Di cosa hai bisogno?",
+      "detailsPlaceholder": "Uso previsto, budget indicativo, tempi di consegna…",
+      "privacy": "Acconsento al trattamento dei miei dati per ricevere il preventivo richiesto.",
+      "submit": "Richiedi il preventivo",
+      "successTitle": "Richiesta inviata, grazie!",
+      "successText": "Ti rispondiamo via email con un preventivo, di solito entro un giorno lavorativo.",
+      "genericError": "Non siamo riusciti a inviare la richiesta. Riprova o scrivici a info@emi-tech.it.",
+      "notConfigured": "Il modulo non è ancora attivo. Scrivici a info@emi-tech.it e ti rispondiamo con un preventivo.",
+      "errors": {
+        "fullName": "Inserisci nome e cognome",
+        "email": "Inserisci un indirizzo email valido",
+        "details": "Raccontaci in breve di cosa hai bisogno",
+        "privacy": "Serve il consenso per poterti rispondere"
+      }
+    }
   }
 }
